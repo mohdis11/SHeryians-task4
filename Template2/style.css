@@ -1,0 +1,510 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
+/* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+.navbar {
+  display: grid;
+  grid-template-areas: "logo  links  icons";
+  grid-template-columns: 180px 1fr 130px;
+  align-items: center;
+  padding: 16px 60px;
+  border-bottom: 1px solid #ececec;
+}
+
+.nav-logo {
+  grid-area: logo;
+}
+.nav-links {
+  grid-area: links;
+}
+.nav-icons {
+  grid-area: icons;
+}
+
+.nav-logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111;
+}
+.nav-logo span {
+  color: #f0c000;
+}
+
+.nav-links {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: center;
+  gap: 36px;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+}
+
+.nav-icons {
+  display: grid;
+  grid-template-columns: repeat(3, 32px);
+  justify-content: end;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+}
+.icon-btn.filled {
+  background: #111;
+  color: #fff;
+}
+
+/* ══════════════════════════════
+       HERO — 5 column outer grid
+    ══════════════════════════════ */
+.hero {
+  display: grid;
+  grid-template-areas:
+    "topleft   headline  headline  headline  topright"
+    "leftcard  mosaic    mosaic    mosaic    rightcol"
+    "bottoml   bottoml   bottommid bottomr   bottomr ";
+  grid-template-columns: 175px 1fr 1fr 1fr 175px;
+  grid-template-rows: 150px 430px 130px;
+  padding: 24px 50px 40px;
+  gap: 0;
+}
+
+/* ── topleft: sunflower + summer text ── */
+.topleft {
+  grid-area: topleft;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 10px;
+  padding-top: 4px;
+}
+.emoji-sunflower-lg {
+  font-size: 46px;
+  line-height: 1;
+}
+.summer-label {
+  font-size: 11px;
+  color: #aaa;
+  font-weight: 500;
+  margin-top: 24px;
+}
+.summer-heading {
+  font-size: 12px;
+  font-weight: 800;
+  color: #111;
+  line-height: 1.5;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── headline ── */
+.headline {
+  grid-area: headline;
+  display: grid;
+  place-items: center;
+  padding: 10px 0 0;
+}
+.headline h1 {
+  font-size: 60px;
+  font-weight: 900;
+  color: #111;
+  text-align: center;
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+}
+
+/* ── topright: pink flower ── */
+.topright {
+  grid-area: topright;
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  padding-top: 4px;
+}
+.emoji-flower-pink {
+  font-size: 42px;
+  line-height: 1;
+}
+
+/* ══════════════════════════════
+       leftcard — standalone orange card
+    ══════════════════════════════ */
+.leftcard {
+  grid-area: leftcard;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 12px;
+  padding-right: 14px;
+  padding-bottom: 0;
+}
+.emoji-sunflower-sm {
+  font-size: 34px;
+  line-height: 1;
+  align-self: start;
+}
+.photo-left {
+  width: 148px;
+  height: 260px;
+  background: #f5a623;
+  border-radius: 16px;
+  overflow: hidden;
+  align-self: end;
+}
+.photo-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ══════════════════════════════
+       MOSAIC — inner photo bento grid
+       Exact layout from screenshot:
+       col1      col2      col3     col4
+       [top2]    [center]  [top4]   [top5  ]
+       [bot3]    [center]  [bot4]   [bot5  ]
+    ══════════════════════════════ */
+.mosaic {
+  grid-area: mosaic;
+  display: grid;
+  grid-template-areas:
+    "top2   center   top4   top5"
+    "bot3   center   bot4   bot5";
+  grid-template-columns: 175px 200px 175px 160px;
+  grid-template-rows: 200px 220px;
+  gap: 10px;
+  align-items: end;
+  padding: 0 10px;
+}
+
+/* shared photo card style — rounded rect, NOT arch */
+.photo-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* top2 — beige bg, blue stripe model, top row col1 */
+.top2 {
+  grid-area: top2;
+  background: #e8ddd0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.top2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* bot3 — teal bg, cap model, bottom row col1 */
+.bot3 {
+  grid-area: bot3;
+  background: #4dbfa0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bot3 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* center — yellow bg, tallest, spans both rows */
+.center {
+  grid-area: center;
+  background: #f0c000;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  align-self: stretch;
+}
+.center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.star-burst {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  color: #111;
+  line-height: 1;
+  z-index: 2;
+}
+
+/* top4 — orange bg, purple hoodie model, top row col3 */
+.top4 {
+  grid-area: top4;
+  background: #f07030;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.top4 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* bot4 — blue bg, asian model, bottom row col3 */
+.bot4 {
+  grid-area: bot4;
+  background: #5ba8d8;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bot4 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* top5 — green bg, beanie model top portion, col4 top */
+.top5 {
+  grid-area: top5;
+  background: #5dba8a;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.top5 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* bot5 — continues beanie model, col4 bottom (not visible, just color) */
+.bot5 {
+  grid-area: bot5;
+  background: #5dba8a;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bot5 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+/* ══════════════════════════════
+       rightcol — explore badge + #2022
+    ══════════════════════════════ */
+.rightcol {
+  grid-area: rightcol;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  justify-items: center;
+  padding-top: 20px;
+  padding-left: 10px;
+}
+
+.explore-ring {
+  width: 108px;
+  height: 108px;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.explore-ring svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.explore-ring text {
+  font-size: 8.5px;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  fill: #111;
+  letter-spacing: 2px;
+}
+.play-circle {
+  width: 30px;
+  height: 30px;
+  background: #111;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 11px;
+  z-index: 1;
+}
+
+.hashtag-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  align-self: end;
+  padding-bottom: 20px;
+}
+
+/* ══════════════════════════════
+       BOTTOM ROW
+    ══════════════════════════════ */
+
+/* bottoml — quote area */
+.bottoml {
+  grid-area: bottoml;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 8px;
+  padding-top: 10px;
+}
+.quote-mark {
+  font-size: 54px;
+  color: #ddd;
+  font-family: Georgia, serif;
+  line-height: 0.6;
+}
+.quote-text {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.65;
+  max-width: 260px;
+}
+.quote-sig {
+  font-family: "Dancing Script", cursive;
+  font-size: 24px;
+  color: #111;
+  border-bottom: 2.5px solid #f0c000;
+  width: fit-content;
+  padding-bottom: 2px;
+  margin-top: 4px;
+}
+
+/* bottommid — scroll button + small flower */
+.bottommid {
+  grid-area: bottommid;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  gap: 8px;
+}
+.scroll-pill {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 30px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+.scroll-pill span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.scroll-chev {
+  font-size: 13px;
+  color: #111;
+}
+
+.emoji-flower-sm {
+  font-size: 26px;
+}
+
+/* bottomr — blog teaser */
+.bottomr {
+  grid-area: bottomr;
+  display: grid;
+  grid-template-areas:
+    "meta   meta   meta  meta"
+    "num    text   text  arrow";
+  grid-template-columns: auto 1fr 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  row-gap: 6px;
+  padding-left: 20px;
+}
+.blog-meta {
+  grid-area: meta;
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 0.5px;
+  align-self: end;
+}
+.blog-num {
+  grid-area: num;
+  font-size: 56px;
+  font-weight: 900;
+  color: #111;
+  line-height: 1;
+}
+.blog-text {
+  grid-area: text;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.45;
+  padding-left: 10px;
+}
+.blog-arrow {
+  grid-area: arrow;
+  width: 42px;
+  height: 42px;
+  background: #111;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* decorative scattered emoji */
+.deco-cherry {
+  position: absolute;
+  font-size: 26px;
+}

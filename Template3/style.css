@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0d0d0d;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ── MAIN TABLET FRAME ── */
+.tablet-frame {
+  width: 860px;
+  background: #161616;
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid #2a2a2a;
+}
+
+/* ── MAIN GRID ── */
+.dashboard {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr 120px;
+  grid-template-rows: 100px 160px 120px 100px;
+  gap: 10px;
+}
+
+.card {
+  background: #1e1e1e;
+  border-radius: 14px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* ── PROFILE CARD ── */
+.profile-card {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+}
+
+.profile-header {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #333;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.profile-handle {
+  font-size: 10px;
+  color: #666;
+}
+
+.profile-bio {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.profile-bio strong {
+  color: #fff;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.profile-portrait {
+  border-radius: 10px;
+  overflow: hidden;
+  height: 120px;
+}
+
+.profile-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── DEVICE PREVIEW CARD ── */
+.device-card {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: #252525;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.device-card img {
+  width: 80%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* ── TABLET PREVIEW CARD ── */
+.tablet-card {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  background: #252525;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.tablet-card img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* ── SOCIAL ICONS ── */
+.social-card {
+  grid-column: 4;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+.social-btn {
+  background: #2a2a2a;
+  border-radius: 10px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  background: #333;
+}
+
+.social-btn span {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* ── SKILLS ROW ── */
+.skills-card {
+  grid-column: 1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.skill-icon {
+  background: #2a2a2a;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: 16px;
+}
+
+/* ── LAPTOP PREVIEW ── */
+.laptop-card {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  background: #252525;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.laptop-card img {
+  width: 85%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* ── RESOURCES CARD ── */
+.resources-card {
+  grid-column: 4;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+}
+
+.resources-title {
+  font-size: 10px;
+  color: #aaa;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.resource-item {
+  font-size: 10px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.resource-arrow {
+  width: 28px;
+  height: 28px;
+  background: #2a2a2a;
+  border-radius: 8px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ── LEARNING CARD ── */
+.learning-card {
+  grid-column: 1 / 3;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.learning-title {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.learning-skill {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.learning-desc {
+  font-size: 10px;
+  color: #666;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.framer-badge {
+  width: 44px;
+  height: 44px;
+  background: #0d0dff;
+  border-radius: 10px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: 18px;
+  color: #fff;
+  font-weight: 900;
+}
+
+/* ── CONTACT CTA ── */
+.cta-card {
+  grid-column: 3 / 5;
+  grid-row: 4;
+  background: #1a1a2e;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-tag {
+  font-size: 9px;
+  color: #5555ff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cta-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cta-sub {
+  font-size: 10px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.cta-btn {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── DARK OVERLAY card for resources ── */
+.overlap-card {
+  grid-column: 4;
+  grid-row: 3;
+  background: #2a2a2a;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.overlap-card .dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  color: #888;
+  font-size: 18px;
+}
